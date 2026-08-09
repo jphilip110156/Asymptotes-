@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asymptotes of Rational Functions — Vertical, Horizontal &amp; Oblique</title>
+<style>
+  :root {
+    --navy: #0b2545;
+    --teal: #1f7a6c;
+    --teal-dark: #145a4f;
+    --gold: #b8860b;
+    --red: #b3261e;
+    --green: #1b7a2e;
+    --purple: #6a4c93;
+    --lightblue: #eaf3fb;
+    --lightgreen: #eaf6ec;
+    --lightgold: #fff7e6;
+    --lightred: #fdeceb;
+    --lightpurple: #f1ecf7;
+    --border: #d7dee6;
+    --bg: #f7f9fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: #1c1c1c;
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 24px 70px; }
+  header.page-header {
+    background: linear-gradient(135deg, var(--navy), var(--teal-dark));
+    color: white;
+    padding: 34px 24px;
+    text-align: center;
+  }
+  header.page-header h1 { margin: 0 0 6px; font-size: 25px; }
+  header.page-header p { margin: 0; font-size: 15px; opacity: 0.9; }
+
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 26px 0 22px; border-bottom: 3px solid var(--border);
+  }
+  .tab-btn {
+    background: #e9eef3; border: none; border-radius: 8px 8px 0 0;
+    padding: 12px 16px; font-size: 14px; font-weight: 600; color: var(--navy);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .tab-btn:hover { background: #dbe6ef; }
+  .tab-btn.active { background: var(--navy); color: white; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  h2.section-title {
+    color: var(--navy); font-size: 22px; border-bottom: 3px solid var(--teal);
+    padding-bottom: 8px; margin-top: 0;
+  }
+  h3.sub-title { color: var(--teal-dark); font-size: 17px; margin-top: 26px; }
+
+  .card {
+    background: white; border: 1px solid var(--border); border-radius: 10px;
+    padding: 22px 24px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .note {
+    background: var(--lightgold); border-left: 4px solid var(--gold);
+    padding: 12px 16px; font-size: 14.5px; margin: 16px 0; border-radius: 4px;
+  }
+  .rule {
+    background: var(--lightblue); border-left: 4px solid var(--navy);
+    padding: 12px 16px; font-size: 15px; margin: 14px 0; border-radius: 4px;
+  }
+
+  .def-box { display: flex; gap: 18px; flex-wrap: wrap; margin: 16px 0; }
+  .def-card {
+    flex: 1; min-width: 260px;
+    background: #f7fafc; border: 2px solid var(--border); border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .def-card.va { border-color: #2a6f97; }
+  .def-card.ha { border-color: #1b7a2e; }
+  .def-card.oa { border-color: var(--purple); }
+  .def-card h4 { margin: 0 0 8px; font-size: 16.5px; }
+  .def-card.va h4 { color: #2a6f97; }
+  .def-card.ha h4 { color: #1b7a2e; }
+  .def-card.oa h4 { color: var(--purple); }
+  .def-card .formula {
+    font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 16px;
+    font-weight: 700; margin: 8px 0; text-align: center;
+    background: white; border-radius: 6px; padding: 8px; border: 1px solid var(--border);
+  }
+
+  table.rule-table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14.5px; }
+  table.rule-table th, table.rule-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  table.rule-table th { background: var(--navy); color: white; }
+  table.rule-table tr:nth-child(even) td { background: #f7fafc; }
+  table.rule-table td.eq { font-family: "Cambria Math", Cambria, Georgia, serif; font-weight: 700; color: var(--teal-dark); }
+
+  .step-box {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: #f7fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin: 12px 0;
+  }
+  .step-num {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--teal); color: white; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-content { flex: 1; font-size: 15px; }
+  .step-content .formula-line { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 16px; margin: 4px 0; }
+  .final-answer {
+    background: var(--lightgreen); border: 2px solid var(--teal); border-radius: 8px;
+    padding: 12px 18px; margin-top: 12px; font-family: "Cambria Math", Cambria, Georgia, serif;
+    font-size: 17px; font-weight: 700; color: var(--navy); text-align: center;
+  }
+
+  .worked-example { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 18px 0; background: white; }
+  .worked-example h4 { margin: 0 0 10px; color: var(--navy); }
+  .given-block {
+    background: #f7fafc; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 18px; margin: 10px 0 16px; font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 19px; text-align: center;
+  }
+
+  .div-table { border-collapse: collapse; margin: 12px auto; font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 15.5px; }
+  .div-table td { padding: 4px 10px; text-align: right; }
+
+  /* Practice */
+  .practice-item { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 18px 0; background: white; }
+  .practice-item h4 { margin: 0 0 8px; color: var(--navy); font-size: 16px; }
+  .practice-item .prob { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 19px; margin-bottom: 12px; text-align: center; background: #f7fafc; border-radius: 8px; padding: 12px; }
+  .solution-box { display: none; margin-top: 12px; background: var(--lightgreen); border-radius: 8px; padding: 14px 18px; font-size: 14.5px; }
+  .solution-box.shown { display: block; }
+  .solution-box .formula-line { font-family: "Cambria Math", Cambria, Georgia, serif; margin: 4px 0; }
+  .reveal-btn {
+    background: var(--gold); color: white; border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .reveal-btn:hover { background: #9a6f08; }
+
+  /* Quiz / question blocks */
+  .q-block { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 18px 0; background: white; }
+  .q-block .q-tag {
+    display: inline-block; background: var(--lightblue); color: var(--navy);
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; letter-spacing: 0.3px;
+  }
+  .q-block h4 { margin: 0 0 10px; color: var(--navy); font-size: 16px; }
+  .q-poly {
+    font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 19px; font-weight: 700; color: var(--navy);
+    text-align: center; background: #f7fafc; border-radius: 8px; padding: 12px; margin-bottom: 14px;
+  }
+  .ans-row {
+    display: flex; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap;
+    font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 15.5px;
+  }
+  .ans-row label { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: var(--navy); }
+  .q-input {
+    width: 80px; text-align: center; font-size: 15px; padding: 6px 4px;
+    border: 1.5px solid var(--border); border-radius: 6px; font-family: "Cambria Math", Cambria, Georgia, serif;
+  }
+  .q-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(31,122,108,0.15); }
+  .mc-group { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 14.5px; }
+  .mc-group label { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 6px; }
+  .mc-group label:hover { background: #f7fafc; }
+
+  .check-btn {
+    background: var(--teal); color: white; border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px;
+  }
+  .check-btn:hover { background: var(--teal-dark); }
+  .feedback { margin-top: 10px; font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 6px; display: none; }
+  .feedback.correct { background: var(--lightgreen); color: var(--green); display: block; }
+  .feedback.incorrect { background: var(--lightred); color: var(--red); display: block; }
+
+  .score-panel {
+    background: linear-gradient(135deg, var(--navy), var(--teal-dark)); color: white;
+    border-radius: 10px; padding: 28px; text-align: center; margin-top: 30px;
+  }
+  .score-panel .big-score { font-size: 40px; font-weight: 800; margin: 8px 0; }
+  .score-panel .action-btn {
+    background: var(--gold); color: white; border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px;
+  }
+  .score-panel .action-btn:hover { background: #9a6f08; }
+
+  footer.page-footer { text-align: center; color: #888; font-size: 12.5px; padding: 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Asymptotes of Rational Functions</h1>
+  <p>Vertical, horizontal, and oblique (slant) asymptotes — definitions, examples, practice &amp; quiz</p>
+</header>
+
+<div class="wrap">
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-def" onclick="switchTab('tab-def')">1. Definitions</button>
+    <button class="tab-btn" data-tab="tab-example" onclick="switchTab('tab-example')">2. Worked Examples</button>
+    <button class="tab-btn" data-tab="tab-practice" onclick="switchTab('tab-practice')">3. Practice</button>
+    <button class="tab-btn" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">4. Quiz</button>
+  </div>
+
+  <!-- ============================================================
+       TAB 1: DEFINITIONS
+       ============================================================ -->
+  <div class="tab-panel active" id="tab-def">
+    <h2 class="section-title">Three Kinds of Asymptotes</h2>
+    <div class="card">
+      <p>An <strong>asymptote</strong> is a line that a graph gets closer and closer to, but never actually touches (in the region near that line). Rational functions can have three different kinds:</p>
+
+      <div class="def-box">
+        <div class="def-card va">
+          <h4>Vertical Asymptote</h4>
+          <p>A vertical line x = a where the function shoots up or down toward infinity, because the denominator equals 0 there (and the numerator doesn't).</p>
+          <div class="formula">x = a</div>
+        </div>
+        <div class="def-card ha">
+          <h4>Horizontal Asymptote</h4>
+          <p>A horizontal line y = b that the graph approaches as x &rarr; &plusmn;&infin; (far to the left and right).</p>
+          <div class="formula">y = b</div>
+        </div>
+        <div class="def-card oa">
+          <h4>Oblique (Slant) Asymptote</h4>
+          <p>A slanted line y = mx + b that the graph approaches as x &rarr; &plusmn;&infin;, when there's no horizontal asymptote.</p>
+          <div class="formula">y = mx + b</div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Finding Vertical Asymptotes</h3>
+      <div class="step-box"><div class="step-num">1</div><div class="step-content">Factor the numerator and denominator completely, and cancel any common factors (a common factor creates a "hole," not an asymptote).</div></div>
+      <div class="step-box"><div class="step-num">2</div><div class="step-content">Set what's left of the denominator equal to 0 and solve for x. Each solution is a vertical asymptote.</div></div>
+
+      <h3 class="sub-title">Finding Horizontal Asymptotes &mdash; Compare the Degrees</h3>
+      <p>Let n = degree of the numerator, and d = degree of the denominator.</p>
+      <table class="rule-table">
+        <tr><th>Compare degrees</th><th>Horizontal Asymptote</th><th>Why</th></tr>
+        <tr><td>n &lt; d</td><td class="eq">y = 0</td><td>The denominator grows faster, so the fraction shrinks toward 0.</td></tr>
+        <tr><td>n = d</td><td class="eq">y = (leading coeff. of numerator) / (leading coeff. of denominator)</td><td>Both grow at the same rate, so the ratio settles down to a constant.</td></tr>
+        <tr><td>n &gt; d</td><td class="eq">no horizontal asymptote</td><td>The numerator grows faster &mdash; the graph doesn't level off.</td></tr>
+      </table>
+
+      <h3 class="sub-title">Finding an Oblique (Slant) Asymptote</h3>
+      <p>An oblique asymptote appears in exactly one special case: when the degree of the numerator is <strong>exactly one more</strong> than the degree of the denominator (n = d + 1). In this case there is <em>no</em> horizontal asymptote &mdash; the oblique one replaces it.</p>
+      <div class="step-box"><div class="step-num">1</div><div class="step-content">Do polynomial long division: numerator &divide; denominator.</div></div>
+      <div class="step-box"><div class="step-num">2</div><div class="step-content">The <strong>quotient</strong> (ignore the remainder) is the equation of the oblique asymptote, y = quotient.</div></div>
+
+      <div class="note"><strong>Important:</strong> a rational function can have vertical asymptotes <em>together with</em> a horizontal asymptote, or vertical asymptotes <em>together with</em> an oblique asymptote &mdash; but it can never have both a horizontal <em>and</em> an oblique asymptote at the same time.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TAB 2: WORKED EXAMPLES
+       ============================================================ -->
+  <div class="tab-panel" id="tab-example">
+    <h2 class="section-title">Worked Examples</h2>
+
+    <div class="worked-example">
+      <h4>Example 1 &mdash; Vertical Asymptotes</h4>
+      <div class="given-block">f(x) = (x + 1) / (x&sup2; &minus; x &minus; 6)</div>
+      <div class="step-box"><div class="step-content">Factor the denominator: x&sup2; &minus; x &minus; 6 = (x &minus; 3)(x + 2). The numerator (x+1) shares no common factor, so nothing cancels.</div></div>
+      <div class="step-box"><div class="step-content">Set the denominator equal to 0: x &minus; 3 = 0 &rarr; x = 3.  &nbsp; x + 2 = 0 &rarr; x = &minus;2.</div></div>
+      <div class="final-answer">Vertical asymptotes: x = 3 and x = &minus;2</div>
+    </div>
+
+    <div class="worked-example">
+      <h4>Example 2 &mdash; Horizontal Asymptotes (all three cases)</h4>
+      <div class="step-box"><div class="step-content"><strong>Case n &lt; d:</strong> f(x) = (3x + 1)/(x&sup2; &minus; 4). Numerator degree 1, denominator degree 2. Since 1 &lt; 2:</div></div>
+      <div class="final-answer">Horizontal asymptote: y = 0</div>
+      <div class="step-box"><div class="step-content"><strong>Case n = d:</strong> f(x) = (5x&sup2; + 2)/(2x&sup2; &minus; 7). Both degree 2. Divide leading coefficients: 5/2.</div></div>
+      <div class="final-answer">Horizontal asymptote: y = 5/2</div>
+      <div class="step-box"><div class="step-content"><strong>Case n &gt; d:</strong> f(x) = (x&sup3; + 1)/(x + 4). Numerator degree 3, denominator degree 1. Since 3 &gt; 1 by more than one:</div></div>
+      <div class="final-answer">No horizontal asymptote (and no oblique either, since the degrees differ by 2, not 1)</div>
+    </div>
+
+    <div class="worked-example">
+      <h4>Example 3 &mdash; Oblique (Slant) Asymptote</h4>
+      <div class="given-block">f(x) = (x&sup2; + 3x + 5) / (x + 1)</div>
+      <div class="step-box"><div class="step-content">Numerator degree 2, denominator degree 1 &mdash; exactly one more, so we expect an oblique asymptote (no horizontal one).</div></div>
+      <div class="step-box"><div class="step-content">Divide (x&sup2; + 3x + 5) by (x + 1):</div></div>
+      <table class="div-table">
+        <tr><td>x&sup2; &divide; x = x</td><td>&nbsp;&rarr;&nbsp;</td><td>x(x+1) = x&sup2;+x</td><td>&nbsp;&nbsp;subtract: (3x+5) &minus; x = 2x+5</td></tr>
+        <tr><td>2x &divide; x = 2</td><td>&nbsp;&rarr;&nbsp;</td><td>2(x+1) = 2x+2</td><td>&nbsp;&nbsp;subtract: 5 &minus; 2 = 3 (remainder)</td></tr>
+      </table>
+      <div class="step-box"><div class="step-content">Quotient = x + 2, remainder = 3 (ignore the remainder for the asymptote). Also, since the remainder isn't 0, the denominator x+1 doesn't cancel, so x = &minus;1 is a vertical asymptote too.</div></div>
+      <div class="final-answer">Oblique asymptote: y = x + 2&nbsp;&nbsp;|&nbsp;&nbsp;Vertical asymptote: x = &minus;1</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TAB 3: PRACTICE (UNGRADED)
+       ============================================================ -->
+  <div class="tab-panel" id="tab-practice">
+    <h2 class="section-title">Practice (Self-Check, Not Graded)</h2>
+    <p>Find the requested asymptote(s) on paper, then click <strong>Reveal Solution</strong> to check your work.</p>
+
+    <div class="practice-item">
+      <h4>Practice 1 &mdash; Vertical</h4>
+      <div class="prob">f(x) = 5 / (x + 3)</div>
+      <button class="reveal-btn" onclick="toggleSolution('psol1')">Reveal Solution</button>
+      <div class="solution-box" id="psol1">
+        <div class="formula-line">Set x + 3 = 0 &rarr; x = &minus;3</div>
+        <div class="formula-line"><strong>Vertical asymptote: x = &minus;3</strong></div>
+      </div>
+    </div>
+
+    <div class="practice-item">
+      <h4>Practice 2 &mdash; Vertical (two asymptotes)</h4>
+      <div class="prob">f(x) = (x &minus; 2) / (x&sup2; &minus; 16)</div>
+      <button class="reveal-btn" onclick="toggleSolution('psol2')">Reveal Solution</button>
+      <div class="solution-box" id="psol2">
+        <div class="formula-line">Factor: x&sup2; &minus; 16 = (x &minus; 4)(x + 4). Nothing cancels with (x&minus;2).</div>
+        <div class="formula-line"><strong>Vertical asymptotes: x = 4 and x = &minus;4</strong></div>
+      </div>
+    </div>
+
+    <div class="practice-item">
+      <h4>Practice 3 &mdash; Horizontal (n &lt; d)</h4>
+      <div class="prob">f(x) = (4x &minus; 1) / (x&sup2; + 2)</div>
+      <button class="reveal-btn" onclick="toggleSolution('psol3')">Reveal Solution</button>
+      <div class="solution-box" id="psol3">
+        <div class="formula-line">Numerator degree 1 &lt; denominator degree 2.</div>
+        <div class="formula-line"><strong>Horizontal asymptote: y = 0</strong></div>
+      </div>
+    </div>
+
+    <div class="practice-item">
+      <h4>Practice 4 &mdash; Horizontal (n = d)</h4>
+      <div class="prob">f(x) = (5x&sup2; + 1) / (2x&sup2; &minus; 3)</div>
+      <button class="reveal-btn" onclick="toggleSolution('psol4')">Reveal Solution</button>
+      <div class="solution-box" id="psol4">
+        <div class="formula-line">Both degree 2. Divide leading coefficients: 5/2.</div>
+        <div class="formula-line"><strong>Horizontal asymptote: y = 5/2</strong></div>
+      </div>
+    </div>
+
+    <div class="practice-item">
+      <h4>Practice 5 &mdash; Oblique</h4>
+      <div class="prob">f(x) = (x&sup2; &minus; 4x + 1) / (x &minus; 2)</div>
+      <button class="reveal-btn" onclick="toggleSolution('psol5')">Reveal Solution</button>
+      <div class="solution-box" id="psol5">
+        <div class="formula-line">Numerator degree 2, denominator degree 1 &mdash; exactly one more, so expect an oblique asymptote.</div>
+        <div class="formula-line">Divide: x&sup2; &minus; 4x + 1 by x &minus; 2 &rarr; quotient x &minus; 2, remainder &minus;3.</div>
+        <div class="formula-line"><strong>Oblique asymptote: y = x &minus; 2</strong>&nbsp;&nbsp;(and vertical asymptote x = 2, since the remainder isn't 0)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TAB 4: QUIZ (SCORED)
+       ============================================================ -->
+  <div class="tab-panel" id="tab-quiz">
+    <h2 class="section-title">Quiz &mdash; 8 Questions</h2>
+    <p>Find the requested asymptote(s) for each function, then click <strong>Check Answer</strong>. When you're finished, click <strong>Calculate My Score</strong>.</p>
+    <div id="quiz-container"></div>
+
+    <div class="score-panel">
+      <div style="font-size:14px; opacity:0.85; text-transform:uppercase; letter-spacing:0.5px;">Your Results</div>
+      <div class="big-score" id="final-score-display">— / 8</div>
+      <div id="final-score-message" style="font-size:15px;"></div>
+      <button class="action-btn" onclick="calculateScore()">Calculate My Score</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="page-footer">
+  Asymptotes of Rational Functions &middot; Vertical, Horizontal &amp; Oblique &middot; Interactive Lesson
+</footer>
+
+<script>
+/* ============================================================
+   TAB SWITCHING
+   ============================================================ */
+function switchTab(id) {
+  var panels = document.querySelectorAll(".tab-panel");
+  for (var i = 0; i < panels.length; i++) { panels[i].classList.remove("active"); }
+  var btns = document.querySelectorAll(".tab-btn");
+  for (var j = 0; j < btns.length; j++) { btns[j].classList.remove("active"); }
+  document.getElementById(id).classList.add("active");
+  document.querySelector('.tab-btn[data-tab="' + id + '"]').classList.add("active");
+}
+
+function toggleSolution(id) {
+  document.getElementById(id).classList.toggle("shown");
+}
+
+function numEq(a, b, tol) {
+  tol = tol || 0.01;
+  var v = parseFloat(a);
+  if (isNaN(v)) return false;
+  return Math.abs(v - b) < tol;
+}
+
+/* ============================================================
+   QUIZ QUESTION BUILDER
+   type: "va" (list of x-values), "ha" (single y value), "oblique" (m,b), "mc" (choices)
+   ============================================================ */
+var quizAnswers = {};
+
+function buildQuizQuestion(container, config) {
+  var div = document.createElement("div");
+  div.className = "q-block";
+  var html = '<span class="q-tag">' + config.tag + '</span>';
+  html += '<h4>Question ' + config.num + '</h4>';
+  html += '<div class="q-poly">' + config.prob + '</div>';
+
+  if (config.type === "va") {
+    for (var i = 0; i < config.values.length; i++) {
+      html += '<div class="ans-row"><label>x =</label><input type="text" class="q-input" id="' + config.id + '-x' + i + '"></div>';
+    }
+  } else if (config.type === "ha") {
+    html += '<div class="ans-row"><label>y =</label><input type="text" class="q-input" id="' + config.id + '-y"></div>';
+  } else if (config.type === "oblique") {
+    html += '<div class="ans-row"><label>y =</label><input type="text" class="q-input" id="' + config.id + '-m" style="width:60px;"> x + <input type="text" class="q-input" id="' + config.id + '-b" style="width:60px;"></div>';
+  } else if (config.type === "mc") {
+    html += '<div class="mc-group">';
+    for (var k = 0; k < config.choices.length; k++) {
+      html += '<label><input type="radio" name="' + config.id + '-mc" value="' + k + '"> ' + config.choices[k] + '</label>';
+    }
+    html += '</div>';
+  }
+
+  html += '<button class="check-btn" onclick="checkQuiz(\'' + config.id + '\')">Check Answer</button>';
+  html += '<div class="feedback" id="' + config.id + '-feedback"></div>';
+  div.innerHTML = html;
+  container.appendChild(div);
+
+  quizAnswers[config.id] = { config: config, correct: false };
+}
+
+function checkQuiz(id) {
+  var entry = quizAnswers[id];
+  var config = entry.config;
+  var isCorrect = false;
+
+  if (config.type === "va") {
+    var userVals = [];
+    for (var i = 0; i < config.values.length; i++) {
+      userVals.push(parseFloat(document.getElementById(id + '-x' + i).value));
+    }
+    var used = new Array(config.values.length);
+    for (var u = 0; u < used.length; u++) used[u] = false;
+    isCorrect = true;
+    for (var a = 0; a < userVals.length; a++) {
+      var matched = false;
+      if (!isNaN(userVals[a])) {
+        for (var e = 0; e < config.values.length; e++) {
+          if (!used[e] && Math.abs(config.values[e] - userVals[a]) < 0.01) { used[e] = true; matched = true; break; }
+        }
+      }
+      if (!matched) isCorrect = false;
+    }
+    for (var f = 0; f < used.length; f++) { if (!used[f]) isCorrect = false; }
+  } else if (config.type === "ha") {
+    var yVal = document.getElementById(id + '-y').value;
+    isCorrect = numEq(yVal, config.y);
+  } else if (config.type === "oblique") {
+    var mVal = document.getElementById(id + '-m').value;
+    var bVal = document.getElementById(id + '-b').value;
+    isCorrect = numEq(mVal, config.m) && numEq(bVal, config.b);
+  } else if (config.type === "mc") {
+    var selected = document.querySelector('input[name="' + id + '-mc"]:checked');
+    isCorrect = selected && parseInt(selected.value, 10) === config.correctIndex;
+  }
+
+  var fb = document.getElementById(id + '-feedback');
+  fb.className = "feedback " + (isCorrect ? "correct" : "incorrect");
+  fb.innerHTML = isCorrect ? "&#10003; Correct!" : "&#10007; Not quite. " + config.hint;
+  entry.correct = isCorrect;
+}
+
+/* ============================================================
+   BUILD ALL 8 QUIZ QUESTIONS
+   ============================================================ */
+(function buildQuiz() {
+  var container = document.getElementById("quiz-container");
+
+  buildQuizQuestion(container, {
+    id: "q1", num: 1, tag: "Vertical Asymptote", type: "va",
+    prob: "f(x) = 4 / (x &minus; 6)",
+    values: [6],
+    hint: "Set the denominator equal to 0: x &minus; 6 = 0."
+  });
+
+  buildQuizQuestion(container, {
+    id: "q2", num: 2, tag: "Vertical Asymptote (two)", type: "va",
+    prob: "f(x) = (x &minus; 3) / (x&sup2; &minus; 4)",
+    values: [2, -2],
+    hint: "Factor the denominator: x&sup2; &minus; 4 = (x&minus;2)(x+2)."
+  });
+
+  buildQuizQuestion(container, {
+    id: "q3", num: 3, tag: "Horizontal Asymptote", type: "ha",
+    prob: "f(x) = (2x + 7) / (x&sup2; + 1)",
+    y: 0,
+    hint: "Numerator degree 1 is less than denominator degree 2, so the horizontal asymptote is y = 0."
+  });
+
+  buildQuizQuestion(container, {
+    id: "q4", num: 4, tag: "Horizontal Asymptote", type: "ha",
+    prob: "f(x) = (6x&sup2; &minus; 1) / (3x&sup2; + 5)",
+    y: 2,
+    hint: "Both degree 2 &mdash; divide leading coefficients: 6/3 = 2."
+  });
+
+  buildQuizQuestion(container, {
+    id: "q5", num: 5, tag: "Conceptual", type: "mc",
+    prob: "f(x) = (x&sup3; + 2) / (x + 1)&nbsp;&nbsp;&mdash;&nbsp;&nbsp;which statement is true?",
+    choices: ["It has a horizontal asymptote at y = 0", "It has an oblique (slant) asymptote", "It has neither a horizontal nor an oblique asymptote"],
+    correctIndex: 2,
+    hint: "The numerator's degree (3) is more than one greater than the denominator's degree (1), so neither a horizontal nor an oblique asymptote exists."
+  });
+
+  buildQuizQuestion(container, {
+    id: "q6", num: 6, tag: "Oblique Asymptote", type: "oblique",
+    prob: "f(x) = (x&sup2; + 5x + 2) / (x + 2)",
+    m: 1, b: 3,
+    hint: "Divide x&sup2;+5x+2 by x+2: quotient is x + 3 (remainder &minus;4, which you ignore for the asymptote)."
+  });
+
+  buildQuizQuestion(container, {
+    id: "q7", num: 7, tag: "Oblique Asymptote", type: "oblique",
+    prob: "f(x) = (2x&sup2; &minus; 3x &minus; 5) / (x &minus; 3)",
+    m: 2, b: 3,
+    hint: "Divide 2x&sup2;&minus;3x&minus;5 by x&minus;3: quotient is 2x + 3 (remainder 4, which you ignore for the asymptote)."
+  });
+
+  buildQuizQuestion(container, {
+    id: "q8", num: 8, tag: "Horizontal Asymptote", type: "ha",
+    prob: "f(x) = (&minus;4x&sup2; + 3) / (2x&sup2; + 9)",
+    y: -2,
+    hint: "Both degree 2 &mdash; divide leading coefficients: &minus;4/2 = &minus;2."
+  });
+})();
+
+function calculateScore() {
+  var ids = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"];
+  var total = ids.length;
+  var score = 0;
+  for (var i = 0; i < ids.length; i++) { if (quizAnswers[ids[i]].correct) score++; }
+  document.getElementById("final-score-display").textContent = score + " / " + total;
+
+  var msg;
+  var pct = (score / total) * 100;
+  if (pct === 100) msg = "Outstanding! You've mastered vertical, horizontal, and oblique asymptotes.";
+  else if (pct >= 80) msg = "Great work! Review the ones you missed and try again.";
+  else if (pct >= 60) msg = "Good effort. Revisit the Definitions and Worked Examples tabs, then try again.";
+  else msg = "Keep practicing! Go back through the Definitions and Worked Examples tabs, then retry each question.";
+  document.getElementById("final-score-message").textContent = msg;
+}
+</script>
+
+</body>
+</html>
